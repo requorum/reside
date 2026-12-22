@@ -1,0 +1,44 @@
+services:
+  reside-server:
+    image: ghcr.io/requorum/reside:${RESIDE_VERSION:-0.0.1}
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      RESIDE_ACCOUNT_UUID: "${RESIDE_ACCOUNT_UUID:-}"
+      RESIDE_MACHINE_ID: "${RESIDE_MACHINE_ID:?generate a stable ID with install.sh}"
+      RESIDE_WEB_TOKEN: "${RESIDE_WEB_TOKEN:?generate the token with install.sh}"
+      RESIDE_TLS_TERMINATED: "${RESIDE_TLS_TERMINATED:-1}"
+      RESIDE_MCP_ENABLED: "${RESIDE_MCP_ENABLED:-false}"
+      RESIDE_MCP_ALLOW_CONTROL: "${RESIDE_MCP_ALLOW_CONTROL:-false}"
+      RESIDE_HEALTH_KEY:
+      RESIDE_CORS_ORIGINS:
+      RESIDE_LOG_ARCHIVE:
+      RESIDE_SIDE_STORAGE:
+      RESIDE_SECRET_KEY:
+      RESIDE_DATA_DIR: "${RESIDE_DATA_DIR:-/data}"
+      RESIDE_DEVICE_FILE: "${RESIDE_DEVICE_FILE:-/data/reside-device.bin}"
+      RESIDE_TRUSTED_PROXY_IPS:
+      RESIDE_ALLOW_INSECURE_LAN:
+      RESIDE_VERBOSE_LOG:
+      RESIDE_UI_SELECTED_PUBLICATION_INTERVAL_MS:
+      RESIDE_UI_FLEET_PUBLICATION_INTERVAL_MS:
+      RESIDE_UI_ACCOUNTS_PUBLICATION_INTERVAL_MS:
+      RESIDE_V2_DETAIL_BATCH_INTERVAL_MS:
+      RESIDE_V2_SUMMARY_BATCH_INTERVAL_MS:
+      RESIDE_V2_FLEET_BATCH_INTERVAL_MS:
+      RESIDE_V2_BATCH_MAX_OPERATIONS:
+      RESIDE_V2_BATCH_MAX_BYTES:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
