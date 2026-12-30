@@ -2,6 +2,10 @@
 
 [RU](README.RU.MD) · [EN](README.EN.MD) · [TR](README.TR.MD)
 
+[ReSIDE v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3)
+
+[![Latest release downloads](https://img.shields.io/github/downloads/requorum/reside/latest/total)](https://github.com/requorum/reside/releases/latest)
+
 ReSIDE Server runs in Docker on your VPS. Use the hosted browser dashboard. The container contains a single executable and no website.
 
 ## Prepare
@@ -22,7 +26,7 @@ Use this method to load the image from the release archive. Install Docker Engin
 
 ```bash
 gh repo clone requorum/reside reside-install && cd reside-install
-gh release download v0.0.1 -R requorum/reside -p reside-docker-amd64.tar.gz
+gh release download v0.0.3 -R requorum/reside -p reside-docker-amd64.tar.gz
 sudo bash install.sh --archive reside-docker-amd64.tar.gz
 sudo bash nginx-ip.sh
 ```
@@ -77,14 +81,13 @@ sudo journalctl -u reside-renew.service -n 20
 
 Use `--version X.Y.Z` to select the release when creating a new installation. For an existing installation, change `RESIDE_VERSION` in `.env` explicitly. Archive installation uses only the local image and stops if its tag differs from the Compose configuration.
 
-
 ## Environment variables
 
 The installer creates `/opt/reside/.env`. After editing it, run `sudo docker compose up -d` from `/opt/reside`. For an existing installation, use the Compose template from this version and preserve custom ports and volumes. For native binaries, export variables to the process environment.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `RESIDE_VERSION` | `0.0.1` | Image tag. Read by Compose. |
+| `RESIDE_VERSION` | `0.0.3` | Image tag. Read by Compose. |
 | `RESIDE_WEB_TOKEN` | — | Server access token. MCP requires at least 32 visible ASCII characters. |
 | `RESIDE_MCP_ENABLED` | `false` | Enables MCP diagnostics and queries. |
 | `RESIDE_MCP_ALLOW_CONTROL` | `false` | Allows MCP to change settings and manage accounts. Requires MCP_ENABLED. |
@@ -110,7 +113,9 @@ The installer creates `/opt/reside/.env`. After editing it, run `sudo docker com
 
 ## Client and browser extension
 
-Download `reside-remote.exe` for Windows from the release and enter your server address and access token. If you need the browser extension, download and extract `browser-extension.zip`, open the browser extensions page and load the extracted folder in developer mode.
+The Windows desktop client [`reside-client.exe`](https://github.com/requorum/reside/releases/latest/download/reside-client.exe) requires a license. Use [`reside-remote.exe`](https://github.com/requorum/reside/releases/latest/download/reside-remote.exe) on Windows only for CAPTCHAs. Enter your server address and access token.
+
+If you need the browser extension, download and extract [`browser-extension.zip`](https://github.com/requorum/reside/releases/latest/download/browser-extension.zip), open the browser extensions page and load the extracted folder in developer mode.
 
 ## Configure with MCP
 

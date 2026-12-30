@@ -2,6 +2,10 @@
 
 [RU](README.RU.MD) · [EN](README.EN.MD) · [TR](README.TR.MD)
 
+[ReSIDE v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3)
+
+[![Son sürümün indirmeleri](https://img.shields.io/github/downloads/requorum/reside/latest/total)](https://github.com/requorum/reside/releases/latest)
+
 ReSIDE Server, VPS üzerinde Docker ile çalışır. Yönetim panelini tarayıcıdan açın. Konteynerde tek yürütülebilir dosya bulunur. Web sitesi ayrı çalışır.
 
 ## Hazırlık
@@ -22,7 +26,7 @@ Bu yöntem imajı sürüm arşivinden yükler. Önce Docker Engine, Compose v2 v
 
 ```bash
 gh repo clone requorum/reside reside-install && cd reside-install
-gh release download v0.0.1 -R requorum/reside -p reside-docker-amd64.tar.gz
+gh release download v0.0.3 -R requorum/reside -p reside-docker-amd64.tar.gz
 sudo bash install.sh --archive reside-docker-amd64.tar.gz
 sudo bash nginx-ip.sh
 ```
@@ -77,14 +81,13 @@ sudo journalctl -u reside-renew.service -n 20
 
 Yeni kurulumda sürümü seçmek için `--version X.Y.Z` kullanın. Mevcut kurulumda `.env` dosyasındaki `RESIDE_VERSION` değerini değiştirin. Arşiv kurulumu yerel imajı kullanır ve etiket Compose yapılandırmasıyla eşleşmezse durur.
 
-
 ## Ortam değişkenleri
 
 Kurucu `/opt/reside/.env` dosyasını oluşturur. Düzenledikten sonra `/opt/reside` dizininde `sudo docker compose up -d` çalıştırın. Mevcut kurulumlarda bu sürümün Compose şablonunu kullanın ve özel portları ve birimleri koruyun. İkili dosyayı doğrudan başlatırken değişkenleri işlem ortamına aktarın.
 
 | Değişken | Varsayılan | Amaç |
 |---|---|---|
-| `RESIDE_VERSION` | `0.0.1` | İmaj etiketi. Compose okur. |
+| `RESIDE_VERSION` | `0.0.3` | İmaj etiketi. Compose okur. |
 | `RESIDE_WEB_TOKEN` | — | Sunucu erişim belirteci. MCP için en az 32 görünür ASCII karakteri. |
 | `RESIDE_MCP_ENABLED` | `false` | MCP tanılama ve sorgularını açar. |
 | `RESIDE_MCP_ALLOW_CONTROL` | `false` | MCP’ye ayarları ve hesapları yönetme izni verir. MCP_ENABLED gerekir. |
@@ -110,7 +113,9 @@ Kurucu `/opt/reside/.env` dosyasını oluşturur. Düzenledikten sonra `/opt/res
 
 ## İstemci ve tarayıcı uzantısı
 
-Sürümden Windows için `reside-remote.exe` dosyasını indirin ve sunucu adresinizi ve erişim belirtecinizi girin. Tarayıcı uzantısı gerekiyorsa `browser-extension.zip` dosyasını indirin, arşivi açın ve uzantılar sayfasında geliştirici moduyla klasörü yükleyin.
+Windows masaüstü istemcisi [`reside-client.exe`](https://github.com/requorum/reside/releases/latest/download/reside-client.exe) için lisans gerekir. Windows için [`reside-remote.exe`](https://github.com/requorum/reside/releases/latest/download/reside-remote.exe) yalnızca CAPTCHA çözmek içindir. Sunucu adresinizi ve erişim belirtecinizi girin.
+
+Tarayıcı uzantısı gerekiyorsa [`browser-extension.zip`](https://github.com/requorum/reside/releases/latest/download/browser-extension.zip) dosyasını indirin, arşivi açın ve uzantılar sayfasında geliştirici moduyla klasörü yükleyin.
 
 ## MCP ile yapılandırma
 
