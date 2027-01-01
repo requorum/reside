@@ -7,7 +7,7 @@ die() { echo "$*" >&2; exit 1; }
 [[ $(uname -m) == x86_64 ]] || die 'Requires amd64'
 source /etc/os-release
 case "$ID" in debian|ubuntu) ;; *) die 'Requires Debian or Ubuntu';; esac
-version=0.0.3
+version=0.0.4
 archive=
 https=false
 generate=false
@@ -115,7 +115,7 @@ if [[ ! -e docker-compose.yml ]]; then
 cat > docker-compose.yml.new <<'COMPOSE'
 services:
   reside-server:
-    image: ghcr.io/requorum/reside:${RESIDE_VERSION:-0.0.3}
+    image: ghcr.io/requorum/reside:${RESIDE_VERSION:-0.0.4}
     restart: unless-stopped
     user: "10001:10001"
     read_only: true

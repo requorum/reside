@@ -2,7 +2,7 @@
 
 [RU](README.RU.MD) · [EN](README.EN.MD) · [TR](README.TR.MD)
 
-[ReSIDE v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3)
+[ReSIDE](https://github.com/requorum/reside/releases/latest)
 
 [![Скачивания последнего релиза](https://img.shields.io/github/downloads/requorum/reside/latest/total)](https://github.com/requorum/reside/releases/latest)
 
@@ -26,7 +26,7 @@ f=$(mktemp) && wget -qO "$f" https://raw.githubusercontent.com/requorum/reside/m
 
 ```bash
 gh repo clone requorum/reside reside-install && cd reside-install
-gh release download v0.0.3 -R requorum/reside -p reside-docker-amd64.tar.gz
+gh release download v0.0.4 -R requorum/reside -p reside-docker-amd64.tar.gz
 sudo bash install.sh --archive reside-docker-amd64.tar.gz
 sudo bash nginx-ip.sh
 ```
@@ -87,7 +87,7 @@ sudo journalctl -u reside-renew.service -n 20
 
 | Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `RESIDE_VERSION` | `0.0.3` | Тег образа. Читает Compose. |
+| `RESIDE_VERSION` | `0.0.4` | Тег образа. Читает Compose. |
 | `RESIDE_WEB_TOKEN` | — | Токен доступа к серверу. Для MCP минимум 32 видимых ASCII-символа. |
 | `RESIDE_MCP_ENABLED` | `false` | Включает MCP для диагностики и запросов. |
 | `RESIDE_MCP_ALLOW_CONTROL` | `false` | Разрешает MCP менять настройки и управлять аккаунтами. Нужен MCP_ENABLED. |

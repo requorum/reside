@@ -2,7 +2,7 @@
 
 [RU](README.RU.MD) · [EN](README.EN.MD) · [TR](README.TR.MD)
 
-[ReSIDE v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3)
+[ReSIDE](https://github.com/requorum/reside/releases/latest)
 
 [![Son sürümün indirmeleri](https://img.shields.io/github/downloads/requorum/reside/latest/total)](https://github.com/requorum/reside/releases/latest)
 
@@ -26,7 +26,7 @@ Bu yöntem imajı sürüm arşivinden yükler. Önce Docker Engine, Compose v2 v
 
 ```bash
 gh repo clone requorum/reside reside-install && cd reside-install
-gh release download v0.0.3 -R requorum/reside -p reside-docker-amd64.tar.gz
+gh release download v0.0.4 -R requorum/reside -p reside-docker-amd64.tar.gz
 sudo bash install.sh --archive reside-docker-amd64.tar.gz
 sudo bash nginx-ip.sh
 ```
@@ -87,7 +87,7 @@ Kurucu `/opt/reside/.env` dosyasını oluşturur. Düzenledikten sonra `/opt/res
 
 | Değişken | Varsayılan | Amaç |
 |---|---|---|
-| `RESIDE_VERSION` | `0.0.3` | İmaj etiketi. Compose okur. |
+| `RESIDE_VERSION` | `0.0.4` | İmaj etiketi. Compose okur. |
 | `RESIDE_WEB_TOKEN` | — | Sunucu erişim belirteci. MCP için en az 32 görünür ASCII karakteri. |
 | `RESIDE_MCP_ENABLED` | `false` | MCP tanılama ve sorgularını açar. |
 | `RESIDE_MCP_ALLOW_CONTROL` | `false` | MCP’ye ayarları ve hesapları yönetme izni verir. MCP_ENABLED gerekir. |

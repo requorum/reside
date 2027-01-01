@@ -1,8 +1,8 @@
 # ReSIDE
 
-[![Release v0.0.3](https://img.shields.io/badge/release-v0.0.3-2563eb)](https://github.com/requorum/reside/releases/tag/v0.0.3)
+[![Latest release](https://img.shields.io/github/v/release/requorum/reside)](https://github.com/requorum/reside/releases/latest)
 [![Docker Linux amd64](https://img.shields.io/badge/Docker-linux%2Famd64-2496ed)](https://github.com/requorum/reside/pkgs/container/reside)
-[![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb)](https://github.com/requorum/reside/releases/tag/v0.0.3)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb)](https://github.com/requorum/reside/releases/latest)
 [![Installation guides](https://img.shields.io/badge/guides-RU%20%7C%20EN%20%7C%20TR-475569)](#installation)
 [![Report a bug](https://img.shields.io/badge/issues-report%20a%20bug-a61b29)](https://github.com/requorum/reside/issues/new?template=bug_report.md)
 
@@ -25,7 +25,7 @@ Run ReSIDE Server with Docker or a native binary. Connect to your server and con
 | [`reside-client.exe`](https://github.com/requorum/reside/releases/latest/download/reside-client.exe) | Use the Windows desktop client (license required) | ![Downloads for reside-client.exe](https://img.shields.io/github/downloads/requorum/reside/latest/reside-client.exe?label=downloads) |
 | [`browser-extension.zip`](https://github.com/requorum/reside/releases/latest/download/browser-extension.zip) | Install the optional browser extension | ![Downloads for browser-extension.zip](https://img.shields.io/github/downloads/requorum/reside/latest/browser-extension.zip?label=downloads) |
 
-[Open release v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3) · [All releases](https://github.com/requorum/reside/releases)
+[Open latest release](https://github.com/requorum/reside/releases/latest) · [All releases](https://github.com/requorum/reside/releases)
 
 ## Files in this repository
 

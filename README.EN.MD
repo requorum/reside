@@ -2,7 +2,7 @@
 
 [RU](README.RU.MD) · [EN](README.EN.MD) · [TR](README.TR.MD)
 
-[ReSIDE v0.0.3](https://github.com/requorum/reside/releases/tag/v0.0.3)
+[ReSIDE](https://github.com/requorum/reside/releases/latest)
 
 [![Latest release downloads](https://img.shields.io/github/downloads/requorum/reside/latest/total)](https://github.com/requorum/reside/releases/latest)
 
@@ -26,7 +26,7 @@ Use this method to load the image from the release archive. Install Docker Engin
 
 ```bash
 gh repo clone requorum/reside reside-install && cd reside-install
-gh release download v0.0.3 -R requorum/reside -p reside-docker-amd64.tar.gz
+gh release download v0.0.4 -R requorum/reside -p reside-docker-amd64.tar.gz
 sudo bash install.sh --archive reside-docker-amd64.tar.gz
 sudo bash nginx-ip.sh
 ```
@@ -87,7 +87,7 @@ The installer creates `/opt/reside/.env`. After editing it, run `sudo docker com
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `RESIDE_VERSION` | `0.0.3` | Image tag. Read by Compose. |
+| `RESIDE_VERSION` | `0.0.4` | Image tag. Read by Compose. |
 | `RESIDE_WEB_TOKEN` | — | Server access token. MCP requires at least 32 visible ASCII characters. |
 | `RESIDE_MCP_ENABLED` | `false` | Enables MCP diagnostics and queries. |
 | `RESIDE_MCP_ALLOW_CONTROL` | `false` | Allows MCP to change settings and manage accounts. Requires MCP_ENABLED. |
